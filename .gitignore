@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Credentials (NEVER commit)
+credentials.json
+token.json
+.env
+
+# Generated data
+data/
+reports/
+backup/
+takeout/
+
+# Runtime artifacts
+logs/
+screenshots/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Chrome profile (Puppeteer)
+data/chrome_profile/

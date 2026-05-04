@@ -1,0 +1,42 @@
+{
+  "name": "google-photos-cleanup",
+  "version": "1.0.0",
+  "description": "Automated toolkit for cleaning up Google Photos: deduplication, orphan detection, and safe deletion via Puppeteer. Supports Flickr migration artifacts and iCloud cross-referencing.",
+  "type": "module",
+  "scripts": {
+    "auth": "node src/lib/google_auth.js",
+    "01:fetch-flickr": "node src/01_fetch_flickr_photos.js",
+    "03:takeout": "node src/03_extract_and_index_takeout.js",
+    "04:dedup": "node src/04_dedup_engine.js",
+    "05:report": "node src/05_generate_report.js",
+    "06:tag": "node src/06_tag_for_deletion.js",
+    "07:icloud": "source .venv/bin/activate && python3 src/07_export_icloud_metadata.py",
+    "08:crossref": "node src/08_icloud_cross_reference.js",
+    "09:delete": "node src/09_puppeteer_delete.js",
+    "12:orphans": "node src/12_find_orphans.js",
+    "13:spot-check": "node src/13_orphan_spot_check.js",
+    "14:delete-orphans": "node src/14_orphan_delete.js"
+  },
+  "keywords": [
+    "google-photos",
+    "deduplication",
+    "cleanup",
+    "flickr",
+    "icloud",
+    "puppeteer",
+    "automation",
+    "osxphotos"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^5.6.2",
+    "cli-progress": "^3.12.0",
+    "dotenv": "^17.4.1",
+    "googleapis": "^171.0.0",
+    "open": "^11.0.0",
+    "ora": "^8.2.0",
+    "puppeteer": "^24.40.0",
+    "sharp": "^0.33.0"
+  }
+}
